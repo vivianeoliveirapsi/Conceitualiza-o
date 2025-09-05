@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Beck — Formulários Apêndice B (Conversão HTML)</title>
+  <style>
+    :root{
+      --bg:#fafafa; --card:#fff; --muted:#666; --accent:#2b6cb0;
+    }
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial; background:var(--bg); color:#111; margin:0; padding:1.5rem;}
+    .container{max-width:900px;margin:0 auto;background:var(--card);padding:1.25rem 1.5rem;border-radius:8px;box-shadow:0 6px 18px rgba(20,20,30,0.06);}
+    h1,h2,h3{color:var(--accent); margin:0 0 .5rem;}
+    h1{font-size:1.4rem;}
+    p.small{color:var(--muted); margin-top:0.25rem;}
+    label{display:block;font-weight:600;margin-top:1rem;margin-bottom:.25rem;}
+    input[type="text"], input[type="date"], textarea, select{
+      width:100%; padding:.5rem; border:1px solid #ddd; border-radius:6px; box-sizing:border-box;
+      font-family:inherit; font-size:0.95rem; resize:vertical;
+    }
+    textarea{min-height:80px;}
+    .row{display:flex; gap:1rem; flex-wrap:wrap;}
+    .col{flex:1 1 200px; min-width:160px;}
+    .section{border-top:1px dashed #eee; padding-top:1rem; margin-top:1rem;}
+    .btns{display:flex; gap:.5rem; margin-top:1rem; align-items:center;}
+    button{background:var(--accent); color:#fff; border:0; padding:.5rem .75rem; border-radius:6px; cursor:pointer;}
+    .muted{color:var(--muted); font-size:.9rem;}
+    .small-input{width:120px;}
+    footer{margin-top:1.5rem;color:var(--muted); font-size:.85rem;}
+    table.grid{width:100%; border-collapse:collapse; margin-top:.5rem;}
+    table.grid th, table.grid td{border:1px solid #eee; padding:.4rem; text-align:left;}
+    .two-col{display:grid; grid-template-columns:1fr 1fr; gap:1rem;}
+  </style>
+</head>
+<body>
+  <div class="container" role="main">
+    <h1>Beck — Formulários (Apêndice B)</h1>
+    <p class="small">Versão HTML do formulário para uso clínico — campos preenchíveis. (Conversão do PDF: Beck, J. S. — Terapia Cognitivo-Comportamental: teoria e prática). :contentReference[oaicite:1]{index=1}</p>
+
+    <!-- PARTE UM -->
+    <section>
+      <h2>PARTE UM: INFORMAÇÕES NA ADMISSÃO</h2>
+
+      <label for="nome">Nome</label>
+      <input id="nome" type="text" placeholder="Nome do cliente">
+
+      <div class="row">
+        <div class="col">
+          <label for="idade">Idade</label>
+          <input id="idade" type="text" placeholder="Idade">
+        </div>
+        <div class="col">
+          <label for="data">Data</label>
+          <input id="data" type="date">
+        </div>
+      </div>
+
+      <label for="genero">Identidade de gênero e orientação sexual</label>
+      <input id="genero" type="text" placeholder="Ex.: Masculino / Gay">
+
+      <label for="cultura">Herança cultural</label>
+      <input id="cultura" type="text">
+
+      <label for="religiao">Orientação religiosa/espiritual</label>
+      <input id="religiao" type="text">
+
+      <label for="ambiente">Ambiente de vida</label>
+      <input id="ambiente" type="text" placeholder="Com quem mora, condições do domicílio">
+
+      <div class="row">
+        <div class="col">
+          <label for="profissao">Situação profissional</label>
+          <input id="profissao" type="text" placeholder="Profissão / ocupação">
+        </div>
+        <div class="col">
+          <label for="socio">Situação socioeconômica</label>
+          <input id="socio" type="text" placeholder="Ex.: média, baixa, etc.">
+        </div>
+      </div>
+
+      <label for="queixa">Queixa principal / sintomas principais / estado mental e diagnóstico</label>
+      <textarea id="queixa" placeholder="Descreva a queixa principal e sintomas"></textarea>
+
+      <div class="two-col">
+        <div>
+          <label for="sintomas_emocionais">Sintomas — Emocionais</label>
+          <textarea id="sintomas_emocionais"></textarea>
+        </div>
+        <div>
+          <label for="sintomas_cognitivos">Sintomas — Cognitivos</label>
+          <textarea id="sintomas_cognitivos"></textarea>
+        </div>
+      </div>
+
+      <label for="resumo_caso">Resumo de caso (resumo e conceitualização)</label>
+      <textarea id="resumo_caso" placeholder="Resumo breve e conceitualização (cognitivos, comportamentais, fisiológicos)"></textarea>
+
+      <label for="diagnostico">Diagnóstico (DSM / CID)</label>
+      <input id="diagnostico" type="text">
+
+      <label for="medicacoes">Medicações psiquiátricas atuais, adesão e efeitos colaterais</label>
+      <textarea id="medicacoes"></textarea>
+
+      <label for="tratamento_concomitante">Tratamento concomitante</label>
+      <textarea id="tratamento_concomitante"></textarea>
+
+      <label for="relacoes">Relações significativas atuais</label>
+      <textarea id="relacoes"></textarea>
+    </section>
+
+    <!-- PARTE DOIS -->
+    <section class="section">
+      <h2>PARTE DOIS: INFORMAÇÕES DO HISTÓRICO</h2>
+
+      <label for="melhor_func">Melhor funcionamento durante a vida (pontos fortes, recursos)</label>
+      <textarea id="melhor_func"></textarea>
+
+      <label for="hist_doenca">História da doença atual</label>
+      <textarea id="hist_doenca"></textarea>
+
+      <label for="hist_psiquiatrica">Histórico de problemas psiquiátricos / uso de substâncias</label>
+      <textarea id="hist_psiquiatrica"></textarea>
+
+      <label for="hist_tratamento">Histórico de tratamento anterior (psiquiátrico/psicológico)</label>
+      <textarea id="hist_tratamento"></textarea>
+
+      <label for="hist_desenvolvimento">História do desenvolvimento (aprendizagem / emocional / físico)</label>
+      <textarea id="hist_desenvolvimento"></textarea>
+
+      <label for="hist_pessoal">História pessoal, social, educacional e vocacional</label>
+      <textarea id="hist_pessoal"></textarea>
+
+      <label for="historico_medico">Histórico médico e limitações</label>
+      <textarea id="historico_medico"></textarea>
+
+      <label for="medicacoes_nao_psiquiatricas">Medicações não psiquiátricas</label>
+      <textarea id="medicacoes_nao_psiquiatricas"></textarea>
+    </section>
+
+    <!-- PARTE TRÊS -->
+    <section class="section">
+      <h2>PARTE TRÊS: DIAGRAMA DE CONCEITUALIZAÇÃO COGNITIVA (DCC)</h2>
+      <p class="muted">Use o espaço abaixo para preencher a DCC (situações, crenças nucleares, crenças intermediárias, estratégias, emoções, comportamentos).</p>
+
+      <label for="dcc">Diagrama de Conceitualização Cognitiva — Espaço livre</label>
+      <textarea id="dcc" style="min-height:160px;"></textarea>
+
+      <table class="grid" aria-label="Modelo de Situações">
+        <thead>
+          <tr><th>SITUAÇÃO</th><th>PENSAMENTOS AUTOMÁTICOS</th><th>EMOÇÕES</th><th>COMPORTAMENTO</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><input type="text" placeholder="Situação 1"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+          <tr><td><input type="text" placeholder="Situação 2"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+          <tr><td><input type="text" placeholder="Situação 3"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+        </tbody>
+      </table>
+
+    </section>
+
+    <!-- PARTE QUATRO -->
+    <section class="section">
+      <h2>PARTE QUATRO: RESUMO DA CONCEITUALIZAÇÃO DE CASO</h2>
+
+      <label for="historia_doenca_precipitantes">História da doença atual / precipitantes / estressores</label>
+      <textarea id="historia_doenca_precipitantes"></textarea>
+
+      <label for="fatores_manutencao">Fatores de manutenção</label>
+      <textarea id="fatores_manutencao"></textarea>
+
+      <label for="valores_aspiracoes">Valores e aspirações</label>
+      <textarea id="valores_aspiracoes"></textarea>
+
+      <label for="resumo_narrativo">Resumo narrativo (incorporação de dados do histórico e conceitualização)</label>
+      <textarea id="resumo_narrativo" style="min-height:140px;"></textarea>
+    </section>
+
+    <!-- PARTE CINCO -->
+    <section class="section">
+      <h2>PARTE CINCO: PLANO DE TRATAMENTO</h2>
+
+      <label for="plano_geral">Plano geral de tratamento</label>
+      <textarea id="plano_geral"></textarea>
+
+      <label for="lista_problemas_objetivos">Lista de problemas / objetivos e intervenções baseadas em evidências</label>
+      <textarea id="lista_problemas_objetivos" style="min-height:120px;"></textarea>
+    </section>
+
+    <!-- PARTE SEIS -->
+    <section class="section">
+      <h2>PARTE SEIS: CURSO DO TRATAMENTO E RESULTADOS</h2>
+
+      <label for="relacao_terapeutica">Relação terapêutica</label>
+      <textarea id="relacao_terapeutica"></textarea>
+
+      <div class="row">
+        <div class="col">
+          <label for="num_sessoes">Número e frequência das sessões</label>
+          <input id="num_sessoes" type="text" placeholder="Ex.: 20 sessões, semanal">
+        </div>
+        <div class="col">
+          <label for="duracao_tratamento">Duração do tratamento</label>
+          <input id="duracao_tratamento" type="text" placeholder="Ex.: 6 meses">
+        </div>
+      </div>
+
+      <label for="resumo_curso_tratamento">Resumo do curso do tratamento</label>
+      <textarea id="resumo_curso_tratamento"></textarea>
+
+      <label for="medidas_progresso">Medidas do progresso / resultados</label>
+      <textarea id="medidas_progresso"></textarea>
+    </section>
+
+    <section class="section">
+      <h2>DIAGRAMA DE CONCEITUALIZAÇÃO COGNITIVA (TRADICIONAL)</h2>
+      <p class="muted">Preencher conforme modelo do apêndice:</p>
+
+      <label for="sit1_hist">SITUAÇÃO 1 — História de vida relevante e precipitantes</label>
+      <textarea id="sit1_hist"></textarea>
+
+      <div class="row">
+        <div class="col">
+          <label for="sit1_crencas">Crença(s) nuclear(es)</label>
+          <input id="sit1_crencas" type="text">
+        </div>
+        <div class="col">
+          <label for="sit1_intermediarias">Crenças intermediárias / pressupostos</label>
+          <input id="sit1_intermediarias" type="text">
+        </div>
+      </div>
+
+      <label for="sit1_estrategias">Estratégias de enfrentamento</label>
+      <textarea id="sit1_estrategias"></textarea>
+
+      <div class="row">
+        <div class="col">
+          <label for="sit1_pa">Pensamento(s) automático(s)</label>
+          <input id="sit1_pa" type="text">
+        </div>
+        <div class="col">
+          <label for="sit1_significado">Significado do P.A.</label>
+          <input id="sit1_significado" type="text">
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col">
+          <label for="sit1_emocoes">Emoções</label>
+          <input id="sit1_emocoes" type="text">
+        </div>
+        <div class="col">
+          <label for="sit1_comportamento">Comportamento</label>
+          <input id="sit1_comportamento" type="text">
+        </div>
+      </div>
+
+      <!-- Situação 2 e 3 repetíveis -->
+      <hr style="border:none;border-top:1px dashed #eee;margin:1rem 0;">
+      <label for="sit2_pa">SITUAÇÃO 2 — Pensamentos automáticos</label>
+      <textarea id="sit2_pa"></textarea>
+      <div class="row">
+        <div class="col"><label for="sit2_emocoes">Emoções</label><input id="sit2_emocoes" type="text"></div>
+        <div class="col"><label for="sit2_comportamento">Comportamento</label><input id="sit2_comportamento" type="text"></div>
+      </div>
+
+      <hr style="border:none;border-top:1px dashed #eee;margin:1rem 0;">
+      <label for="sit3_pa">SITUAÇÃO 3 — Pensamentos automáticos</label>
+      <textarea id="sit3_pa"></textarea>
+      <div class="row">
+        <div class="col"><label for="sit3_emocoes">Emoções</label><input id="sit3_emocoes" type="text"></div>
+        <div class="col"><label for="sit3_comportamento">Comportamento</label><input id="sit3_comportamento" type="text"></div>
+      </div>
+
+      <p style="margin-top:1rem;"><strong>Nome:</strong> <input type="text" placeholder="Nome do cliente" style="width:45%;"> &nbsp; <strong>Data:</strong> <input type="date"> &nbsp; <strong>Diagnóstico:</strong> <input type="text" style="width:30%;"></p>
+    </section>
+
+    <!-- Botões -->
+    <div class="btns">
+      <button id="btnPrint" title="Salvar / imprimir">Salvar / Imprimir (abrir diálogo do navegador)</button>
+      <button id="btnClear" style="background:#999" title="Limpar formulário">Limpar formulário</button>
+      <div class="muted" style="margin-left:auto">Arquivo gerado a partir do PDF original. :contentReference[oaicite:2]{index=2}</div>
+    </div>
+
+    <footer>
+      <p>Observação: este é um formulário convertido automativamente para HTML a partir do material de referência. Use-o em conformidade com as regras de confidencialidade e assinatura profissional.</p>
+    </footer>
+  </div>
+
+  <script>
+    // Botão imprimir / salvar
+    document.getElementById('btnPrint').addEventListener('click', function(){
+      window.print();
+    });
+
+    // Limpar formulário
+    document.getElementById('btnClear').addEventListener('click', function(){
+      if(!confirm('Limpar todos os campos do formulário?')) return;
+      document.querySelectorAll('input[type="text"], textarea').forEach(function(el){
+        el.value = '';
+      });
+      document.querySelectorAll('input[type="date"]').forEach(function(el){ el.value = ''; });
+    });
+
+    // Pequena melhoria UX: focar o primeiro campo
+    document.getElementById('nome').focus();
+  </script>
+</body>
+</html>
